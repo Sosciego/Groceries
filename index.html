@@ -12,42 +12,232 @@
   </style>
 </head>
 <body>
-<p class="p1">function exportarLista() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const seleccionados = productos.filter(p =&gt; p.check);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(seleccionados.length === 0) return alert("Selecciona al menos un producto.");</p>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Mi Mercado Inteligente&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root { --vaquita: #e63946; --d1: #003087; --text: #2d3436; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; color: var(--text); padding-bottom: 80px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>header {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 25px; text-align: center; position: sticky; top: 10px; z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const vaquita = seleccionados.filter(p =&gt; p.t === "Vaquita");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const d1 = seleccionados.filter(p =&gt; p.t === "D1");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-section {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #fff; border: 1px dashed #ccc; padding: 15px; border-radius: 8px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px; display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select, button { padding: 10px; border-radius: 6px; border: 1px solid #ddd; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-add { background: #27ae60; color: white; border: none; cursor: pointer; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-toggle { background: #f1f2f6; border: 1px solid #ddd; cursor: pointer; margin-bottom: 10px; width: 100%; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.summary-item { background: #f1f2f6; padding: 10px; border-radius: 8px; font-size: 0.9em; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filters { margin: 15px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; background: white; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter-btn.active { background: var(--text); color: white; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 700px) { .container { grid-template-columns: 1fr; } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.column { background: white; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header-v { background: var(--vaquita); color: white; padding: 10px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.header-d { background: var(--d1); color: white; padding: 10px; text-align: center; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item { display: flex; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-check { transform: scale(1.3); margin-right: 15px; cursor: pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.item-details { flex-grow: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-del { color: #ff7675; cursor: pointer; border: none; background: none; font-size: 1.1em; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.footer-actions {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; bottom: 0; left: 0; right: 0; background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; justify-content: center; gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-whatsapp { background: #25D366; color: white; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; border-radius: 25px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 style="margin:0 0 10px 0; font-size: 1.4em;"&gt;🛒 Mi Comparador&lt;/h1&gt;</p>
 <p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>let texto = "*MI LISTA DE MERCADO* 🛒\n\n";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let totalFinal = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn-toggle" onclick="toggleForm()"&gt;➕ Configurar Productos&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="productForm" class="form-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="pNombre" placeholder="Producto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="number" id="pPrecio" placeholder="Precio ($)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="pTienda"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Vaquita"&gt;La Vaquita&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="D1"&gt;Tiendas D1&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="pCat"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Despensa"&gt;Despensa&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Aseo"&gt;Aseo&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Lácteos"&gt;Lácteos&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Proteínas"&gt;Proteínas&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="Fruver"&gt;Fruver&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-add" onclick="agregarProducto()"&gt;Añadir&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(vaquita.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>texto += "🔴 *LA VAQUITA:*\n";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vaquita.forEach(p =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>totalFinal += p.p;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="filters" id="filtrosContainer"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="summary-item"&gt;Vaquita&lt;br&gt;&lt;b id="totalV"&gt;$0&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="summary-item"&gt;D1&lt;br&gt;&lt;b id="totalD"&gt;$0&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="summary-item" style="background:#e3f2fd;"&gt;Total Seleccionado&lt;br&gt;&lt;b id="totalG"&gt;$0&lt;/b&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="column"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header-v"&gt;La Vaquita&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="listaV"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="column"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="header-d"&gt;Tiendas D1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="listaD"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="footer-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn-whatsapp" onclick="exportarLista()"&gt;Enviar Lista a WhatsApp 📱&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let productos = JSON.parse(localStorage.getItem('misProductos')) || [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ n: "Leche 1.1L", p: 4500, t: "Vaquita", c: "Lácteos", check: false },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ n: "Leche 1.1L", p: 4200, t: "D1", c: "Lácteos", check: false }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleForm() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const f = document.getElementById('productForm');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>f.style.display = f.style.display === 'block' ? 'none' : 'block';</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>if(d1.length &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>texto += "🔵 *TIENDAS D1:*\n";</p>
-<p class="p1"><span class="Apple-converted-space">        </span>d1.forEach(p =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>totalFinal += p.p;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function agregarProducto() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const n = document.getElementById('pNombre').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const p = parseInt(document.getElementById('pPrecio').value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const t = document.getElementById('pTienda').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const c = document.getElementById('pCat').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (n &amp;&amp; p) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>productos.push({ n, p, t, c, check: false });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>guardarYRenderizar();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pNombre').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pPrecio').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
 <p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>texto += `*TOTAL ESTIMADO: $${totalFinal.toLocaleString()}*`;</p>
-<p class="p2"><span class="Apple-converted-space">    </span></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>window.open(url, '_blank');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleCheck(index) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>productos[index].check = !productos[index].check;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guardarYRenderizar();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Limpiar selección automáticamente después de exportar</p>
-<p class="p1"><span class="Apple-converted-space">    </span>productos.forEach(p =&gt; p.check = false);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>guardarYRenderizar();</p>
-<p class="p1">}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function eliminar(index) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(confirm("¿Borrar este producto de la base de datos?")) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>productos.splice(index, 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>guardarYRenderizar();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function guardarYRenderizar() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem('misProductos', JSON.stringify(productos));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function render(filtro = 'Todos') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lV = document.getElementById('listaV');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lD = document.getElementById('listaD');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fC = document.getElementById('filtrosContainer');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>lV.innerHTML = ''; lD.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let sV = 0, sD = 0, totalSeleccionado = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cats = ['Todos', ...new Set(productos.map(i =&gt; i.c))];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fC.innerHTML = cats.map(cat =&gt;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>`&lt;button class="filter-btn ${filtro === cat ? 'active' : ''}" onclick="render('${cat}')"&gt;${cat}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>productos.forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (filtro !== 'Todos' &amp;&amp; item.c !== filtro) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const html = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="checkbox" class="item-check" ${item.check ? 'checked' : ''} onchange="toggleCheck(${index})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="item-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;small style="color:#aaa; font-size:0.7em"&gt;${item.c}&lt;/small&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;${item.n}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span style="font-weight:bold"&gt;$${item.p.toLocaleString()}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-del" onclick="eliminar(${index})"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (item.t === "Vaquita") {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>lV.innerHTML += html;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(item.check) totalSeleccionado += item.p;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sV += item.p;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>lD.innerHTML += html;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(item.check) totalSeleccionado += item.p;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sD += item.p;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('totalV').innerText = '$' + sV.toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('totalD').innerText = '$' + sD.toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('totalG').innerText = '$' + totalSeleccionado.toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportarLista() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const seleccionados = productos.filter(p =&gt; p.check);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(seleccionados.length === 0) return alert("Selecciona al menos un producto con el recuadro.");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const vaquita = seleccionados.filter(p =&gt; p.t === "Vaquita");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const d1 = seleccionados.filter(p =&gt; p.t === "D1");</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let texto = "*MI LISTA DE MERCADO* 🛒\n\n";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let totalFinal = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(vaquita.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += "🔴 *LA VAQUITA:*\n";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>vaquita.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalFinal += p.p;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(d1.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += "🔵 *TIENDAS D1:*\n";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>d1.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalFinal += p.p;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>texto += `*TOTAL ESTIMADO: $${totalFinal.toLocaleString()}*`;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.open(url, '_blank');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = () =&gt; render();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
 </body>
 </html>
