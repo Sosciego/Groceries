@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">function exportarLista() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const seleccionados = productos.filter(p =&gt; p.check);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(seleccionados.length === 0) return alert("Selecciona al menos un producto.");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const vaquita = seleccionados.filter(p =&gt; p.t === "Vaquita");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d1 = seleccionados.filter(p =&gt; p.t === "D1");</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let texto = "*MI LISTA DE MERCADO* 🛒\n\n";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let totalFinal = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(vaquita.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>texto += "🔴 *LA VAQUITA:*\n";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>vaquita.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalFinal += p.p;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(d1.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>texto += "🔵 *TIENDAS D1:*\n";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>d1.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>texto += `- ${p.n}: $${p.p.toLocaleString()}\n`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>totalFinal += p.p;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>texto += "\n";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>texto += `*TOTAL ESTIMADO: $${totalFinal.toLocaleString()}*`;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.open(url, '_blank');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Limpiar selección automáticamente después de exportar</p>
+<p class="p1"><span class="Apple-converted-space">    </span>productos.forEach(p =&gt; p.check = false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>guardarYRenderizar();</p>
+<p class="p1">}</p>
+</body>
+</html>
